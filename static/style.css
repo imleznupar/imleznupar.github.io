@@ -38,7 +38,8 @@ body {
 main { flex: 1; }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* hover: highlight, i.e. swap text and background colors */
+a[href]:hover { color: var(--bg); background: var(--text); text-decoration: none; }
 
 /* header */
 header {
@@ -48,7 +49,7 @@ header {
   margin-bottom: 4.5rem;
 }
 nav a { color: var(--muted); margin-left: 1.4rem; }
-nav a:hover, nav a.active { color: var(--text); text-decoration: none; }
+nav a.active { color: var(--text); }
 
 /* type */
 h1, h2, h3 { line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
@@ -104,7 +105,6 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
 }
 .year-group .posts time { min-width: 3.5rem; }
 .posts a { color: var(--text); }
-.posts a:hover { color: var(--accent); text-decoration: none; }
 .more { margin-top: 1.25rem; font-size: 0.9rem; }
 
 /* single post */
@@ -149,7 +149,6 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
   font-size: 0.9rem;
 }
 .post-nav a { margin: 0; color: var(--muted); }
-.post-nav a:hover { color: var(--accent); }
 
 /* footer */
 footer {
@@ -160,7 +159,6 @@ footer {
   color: var(--muted);
 }
 footer a { color: var(--muted); }
-footer a:hover { color: var(--accent); }
 
 @media (max-width: 480px) {
   .wrap { padding-top: 2.5rem; }
