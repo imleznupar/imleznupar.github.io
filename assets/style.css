@@ -32,6 +32,7 @@ body {
   margin: 0 auto;
   padding: 4.5rem 1.5rem 3rem;
   min-height: 100vh;
+  min-height: 100dvh; /* the visible height on phones, excluding browser bars */
   display: flex;
   flex-direction: column;
 }
@@ -66,10 +67,8 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
 }
 .muted { color: var(--muted); }
 
-/* intro: avatar on the left, facing the text */
-.intro { display: flex; align-items: center; gap: 1.75rem; }
+/* intro */
 .intro p { margin: 0 0 1rem; }
-.intro p:last-child { margin-bottom: 0; }
 .intro p:first-of-type { font-size: 1.1rem; }
 .cursor {
   display: inline-block;
@@ -84,9 +83,9 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 .avatar {
   display: block;
-  flex: 0 0 auto;
   width: 128px;
   height: 128px;
+  margin-bottom: 1.75rem;
 }
 
 /* post lists */
@@ -161,11 +160,18 @@ footer {
 }
 footer a { color: var(--muted); }
 footer .links a + a { margin-left: 1.4rem; }
+/* keep the footer on one line; the left side truncates before anything wraps */
+footer { gap: 1rem; white-space: nowrap; }
+footer > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 @media (max-width: 480px) {
-  .wrap { padding-top: 2.5rem; }
-  header { margin-bottom: 3rem; }
-  .intro { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  /* tighter spacing so the home page fits on one screen */
+  .wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  header { margin-bottom: 2rem; }
+  .avatar { margin-bottom: 1rem; }
+  .label { margin-top: 2rem; }
+  footer { margin-top: 2.5rem; font-size: 0.72rem; }
+  footer .links a + a { margin-left: 1rem; }
   .posts li { gap: 1rem; }
   .posts li { flex-direction: column; gap: 0; }
   .posts time { min-width: 0; font-size: 0.85rem; }

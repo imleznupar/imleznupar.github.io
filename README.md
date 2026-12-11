@@ -11,7 +11,7 @@ hugo.toml                  site title, author, accent color
 content/_index.md          home page intro text
 content/blog/*.md          your posts
 layouts/                   the HTML templates (5 small files)
-static/style.css           all styling
+assets/style.css           all styling
 .github/workflows/hugo.yml builds + deploys to GitHub Pages
 ```
 

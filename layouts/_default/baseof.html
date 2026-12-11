@@ -7,7 +7,9 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | truncate 150 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
-  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  {{/* fingerprinted so browsers never keep a stale copy after a change */}}
+  {{ $css := resources.Get "style.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   <style>:root { --accent: {{ site.Params.accent | default "#496f48" | safeCSS }}; }</style>
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
 </head>
