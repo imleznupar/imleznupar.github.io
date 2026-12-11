@@ -1,0 +1,20 @@
+{{ define "main" }}
+<h1 class="page-title">~/{{ .Title | lower }}</h1>
+{{ with .Content }}<div class="content lead">{{ . }}</div>{{ end }}
+
+{{ range .Pages.GroupByDate "2006" }}
+<section class="year-group">
+  <h2 class="label">{{ .Key }}</h2>
+  <ul class="posts">
+    {{ range .Pages }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ else }}
+<p class="muted">0 posts found. check back soon.</p>
+{{ end }}
+{{ end }}

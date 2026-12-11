@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="intro">
+  <img class="avatar" src="{{ "avatar.jpg" | relURL }}" alt="{{ site.Params.author }}" width="88" height="88">
+  {{ .Content }}
+</section>
+
+{{ partial "year.html" . }}
+
+{{ $posts := where site.RegularPages "Section" "blog" }}
+{{ with $posts }}
+<section>
+  <h2 class="label">// recent</h2>
+  <ul class="posts">
+    {{ range first 5 . }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ if gt (len .) 5 }}<p class="more"><a href="{{ "/blog/" | relURL }}">ls all →</a></p>{{ end }}
+</section>
+{{ end }}
+{{ end }}
