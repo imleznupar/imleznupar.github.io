@@ -14,7 +14,6 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
       <nav>
         <a href="{{ "/" | relURL }}"{{ if .IsHome }} class="active"{{ end }}>home</a>
         <a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} class="active"{{ end }}>blog</a>

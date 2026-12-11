@@ -2,14 +2,14 @@
 # so this only matters when you build by hand.
 baseURL = "https://USERNAME.github.io/"
 languageCode = "en-us"
-title = "your name"
+title = "jasmine"
 
 # Keep the build lean: no taxonomies.
 disableKinds = ["taxonomy", "term"]
 
 [params]
   description = "a small place for notes and thoughts."
-  author = "your name"
+  author = "jasmine"
   # The one accent color. Change it here; everything else stays gray/white.
   # (default is the sweater green from the avatar)
   accent = "#496f48"

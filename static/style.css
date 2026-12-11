@@ -43,12 +43,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* header */
 header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: baseline;
   margin-bottom: 4.5rem;
 }
-.site-title { color: var(--text); font-weight: 600; letter-spacing: -0.01em; }
-.site-title:hover { text-decoration: none; }
 nav a { color: var(--muted); margin-left: 1.4rem; }
 nav a:hover, nav a.active { color: var(--text); text-decoration: none; }
 
@@ -88,38 +86,6 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
   border-radius: 50%;
   margin-bottom: 1.75rem;
 }
-
-/* the year grid */
-.year { margin: 3.5rem 0 1rem; }
-.year-head, .year-foot {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.year-head { margin-bottom: 1rem; }
-.year-foot { margin-top: 1rem; }
-.year-foot span { display: inline-flex; align-items: center; gap: 0.5rem; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, 9px);
-  gap: 7px;
-  justify-content: space-between;
-}
-.dot {
-  display: block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--faint);
-}
-.dot.past { background: #cfcfca; }
-.dot.today { background: var(--bg); box-shadow: 0 0 0 1.5px var(--accent); }
-.dot.post { background: var(--accent); box-shadow: none; transition: transform 0.15s ease; }
-.dot.post.today { box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--accent); }
-a.dot.post:hover { transform: scale(1.6); text-decoration: none; }
-i.dot { display: inline-block; }
 
 /* post lists */
 .posts { list-style: none; padding: 0; margin: 0; }
