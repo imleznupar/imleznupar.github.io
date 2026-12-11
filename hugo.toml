@@ -10,6 +10,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   description = "a small place for notes and thoughts."
   author = "jasmine"
+  linkedin = "https://www.linkedin.com/in/jasmine-l-b01b4726a/"
   # The one accent color. Change it here; everything else stays gray/white.
   # (default is the sweater green from the avatar)
   accent = "#496f48"

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="intro">
-  <img class="avatar" src="{{ "avatar.png" | relURL }}" alt="{{ site.Params.author }}" width="88" height="88">
-  {{ .Content }}
+  <img class="avatar" src="{{ "avatar.png" | relURL }}" alt="{{ site.Params.author }}" width="128" height="128">
+  <div>{{ .Content }}</div>
 </section>
 
 {{ $posts := where site.RegularPages "Section" "blog" }}

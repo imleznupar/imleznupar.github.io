@@ -66,8 +66,10 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
 }
 .muted { color: var(--muted); }
 
-/* intro */
+/* intro: avatar on the left, facing the text */
+.intro { display: flex; align-items: center; gap: 1.75rem; }
 .intro p { margin: 0 0 1rem; }
+.intro p:last-child { margin-bottom: 0; }
 .intro p:first-of-type { font-size: 1.1rem; }
 .cursor {
   display: inline-block;
@@ -82,9 +84,9 @@ h3 { font-size: 1rem; margin: 2rem 0 0.5rem; }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 .avatar {
   display: block;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 1.75rem;
+  flex: 0 0 auto;
+  width: 128px;
+  height: 128px;
 }
 
 /* post lists */
@@ -158,10 +160,12 @@ footer {
   color: var(--muted);
 }
 footer a { color: var(--muted); }
+footer .links a + a { margin-left: 1.4rem; }
 
 @media (max-width: 480px) {
   .wrap { padding-top: 2.5rem; }
   header { margin-bottom: 3rem; }
+  .intro { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .posts li { gap: 1rem; }
   .posts li { flex-direction: column; gap: 0; }
   .posts time { min-width: 0; font-size: 0.85rem; }

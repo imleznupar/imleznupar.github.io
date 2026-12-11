@@ -24,7 +24,10 @@
     </main>
     <footer>
       <span>© {{ now.Year }} {{ site.Params.author }} · built with hugo</span>
-      <a href="{{ "/blog/index.xml" | relURL }}">rss</a>
+      <span class="links">
+        {{ with site.Params.linkedin }}<a href="{{ . }}" rel="me">linkedin</a>{{ end }}
+        <a href="{{ "/blog/index.xml" | relURL }}">rss</a>
+      </span>
     </footer>
   </div>
 </body>
