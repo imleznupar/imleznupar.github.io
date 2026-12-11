@@ -28,7 +28,7 @@ body {
 }
 
 .wrap {
-  max-width: 600px;
+  max-width: 660px;
   margin: 0 auto;
   padding: 4.5rem 1.5rem 3rem;
   min-height: 100vh;
@@ -166,7 +166,7 @@ footer > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellip
 
 @media (max-width: 480px) {
   /* tighter spacing so the home page fits on one screen */
-  .wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .wrap { padding: 1.5rem 1.75rem; }
   header { margin-bottom: 2rem; }
   .avatar { margin-bottom: 1rem; }
   .label { margin-top: 2rem; }
